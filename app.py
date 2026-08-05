@@ -78,7 +78,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-@st.cache_data(show_spinner=False)
+@st.cache_resource(show_spinner=False)
 def load_data():
     df = pd.read_csv("Hospital ER_Data.csv")
     df["Patient Admission Date"] = pd.to_datetime(
@@ -134,7 +134,7 @@ def train_all(_daily):
                             max_depth=4, random_state=42)
         xgb.fit(fd.drop("y", axis=1), fd["y"])
         results["xgb"] = xgb
-        results["make_feats"] = make_feats
+       
     except:
         results["xgb"] = None
 
